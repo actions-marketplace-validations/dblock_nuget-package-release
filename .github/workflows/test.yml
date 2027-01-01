@@ -160,7 +160,7 @@ jobs:
       # The remote is a local path, so the preflight skips the GitHub rulesets.
       - name: Check the Release Prerequisites
         id: preflight
-        uses: ./
+        uses: $/
         with:
           command: preflight
           root: ${{ runner.temp }}/example
@@ -178,7 +178,7 @@ jobs:
           test "$(jq -r .operation <<< "$RESULT")" = preflight
       - name: Prepare the Release
         id: release
-        uses: ./
+        uses: $/
         with:
           command: ${{ matrix.entry.command }}
           root: ${{ runner.temp }}/example
