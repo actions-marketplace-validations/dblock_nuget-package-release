@@ -76,7 +76,7 @@ runs:
         echo "kinds=$attestations" >> "$GITHUB_OUTPUT"
     - name: Set Up .NET
       if: inputs.dotnet-version != ''
-      uses: actions/setup-dotnet@v6.1.0
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         dotnet-version: ${{ inputs.dotnet-version }}
     - name: Build Release Tool
@@ -145,7 +145,7 @@ runs:
     - name: Keep Release Artifacts
       id: keep
       if: always() && steps.prepare.outcome != 'skipped' && inputs.command != 'preflight' && inputs.command != 'release-preflight'
-      uses: actions/upload-artifact@v7.0.2
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: npr-release-${{ github.run_id }}-${{ github.run_attempt }}
         if-no-files-found: ignore
@@ -160,13 +160,13 @@ runs:
     - name: Attest Build Provenance
       id: attest
       if: contains(steps.attestations.outputs.kinds, 'build-provenance') && inputs.command == 'release' && steps.prepare.outcome == 'success'
-      uses: actions/attest@v4.2.2
+      uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
       with:
         subject-checksums: ${{ steps.prepare.outputs.attestation-subjects }}
     - name: Attest SBOM
       id: attest-sbom
       if: contains(steps.attestations.outputs.kinds, 'sbom') && inputs.command == 'release' && steps.prepare.outcome == 'success' && steps.prepare.outputs.sbom-path != ''
-      uses: actions/attest@v4.2.2
+      uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
       with:
         subject-checksums: ${{ steps.prepare.outputs.attestation-subjects }}
         sbom-path: ${{ steps.prepare.outputs.sbom-path }}
